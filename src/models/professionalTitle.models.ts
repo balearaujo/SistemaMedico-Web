@@ -4,11 +4,11 @@ import sequelizeConnection from "../conf/sequelize.connection.ts";
 const sequelize = sequelizeConnection.getSequelize();
 
 export interface ITitles extends Model {
-    id_tittle: number;
+    id_title: number;
     id_doctor: number;
     tittle: string;
     university: string;
-    proffesional_license: string;
+    professional_license: string;
 }
 
 const professional_title = sequelize.define<ITitles>(
