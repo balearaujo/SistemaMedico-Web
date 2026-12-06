@@ -9,6 +9,7 @@ import PrescriptionDetail from "../models/prescriptionDetail.models.ts";
 import AuditLog from "../models/auditLog.models.ts";
 import Doctor  from "../models/doctor.models.ts";
 import professional_title from "../models/professionalTittle.model.ts";
+import ExcelJS from "exceljs";
 
 setupAssociations();
 
@@ -389,4 +390,62 @@ export class PrescriptionController {
       return res.status(500).json({ message: "Internal server error" });
     }
   }
+  public async exportConsultationExcel(req: Request, res: Response) {
+      try {
+        const consultationId = Number(req.params.id);
+        if (isNaN(consultationId) || consultationId <= 0) {
+          return res.status(400).json({ message: "Invalid consultation ID" });
+        }
+
+        const consultation: any = await Consultation.findByPk(consultationId);
+        if (!consultation) {
+          return res.status(404).json({ message: "Consultation not found" });
+        }
+
+        const patient: any = await Patient.findByPk(consultation.id_patient);
+        if (!patient) {
+          return res.status(404).json({ message: "Patient not found" });
+        }
+
+        const today = new Date();
+        const birth = new Date(patient.birthdate);
+        let age = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+          age--;
+        }
+
+        const workbook = new ExcelJS.Workbook();
+        const sheet = workbook.addWorksheet("Expediente");
+
+        sheet.columns = [
+          { header: "Nombre Completo", key: "full_name", width: 30 },
+          { header: "Fecha de Nacimiento", key: "birthdate", width: 20 },
+          { header: "Edad", key: "age", width: 10 },
+          { header: "Diagnóstico", key: "diagnosis", width: 45 },
+        ];
+
+        sheet.addRow({
+          full_name: patient.full_name,
+          birthdate: patient.birthdate,
+          age: `${age} años`,
+          diagnosis: consultation.diagnosis,
+        });
+
+        res.setHeader(
+          "Content-Type",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        );
+        res.setHeader(
+          "Content-Disposition",
+          `attachment; filename="expediente_${consultationId}.xlsx"`
+        );
+
+        await workbook.xlsx.write(res);
+        return res.end();
+      } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: "Error generating Excel file" });
+      }
+    }
 }

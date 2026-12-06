@@ -17,10 +17,13 @@ export class PrescriptionRoutes{
             prescriptionController.getPatientPrescriptionHistory
         );
 
+        router.get("/consultation/:id/export/excel", prescriptionController.exportConsultationExcel);
+
         router.get("/:id", prescriptionController.getPrescriptionById);
 
         router.post("/", prescriptionController.createPrescription);
 
+        
         return router;
     }
 }
