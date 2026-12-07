@@ -1,5 +1,10 @@
 import { Router } from "express";
 import { PrescriptionController } from "../controllers/prescription.controllers.ts";
+import {
+  validatePrescriptionId,
+  validatePatientId,
+  validateCreatePrescription,
+} from "../validators/prescription.validator.ts";
 
 const prescriptionController = new PrescriptionController();
 
@@ -8,20 +13,20 @@ export class PrescriptionRoutes{
         const router = Router();
 
         router.get(
-            "/patient/:patientId/last", 
+            "/patient/:patientId/last", validatePatientId,
             prescriptionController.getLastPrescriptionByPatient
         );
 
         router.get(
-            "/patient/:patientId/history",
+            "/patient/:patientId/history", validatePatientId,
             prescriptionController.getPatientPrescriptionHistory
         );
 
-        router.get("/consultation/:id/export/excel", prescriptionController.exportConsultationExcel);
+        router.get("/consultation/:id/export/excel", validatePrescriptionId, prescriptionController.exportConsultationExcel);
 
-        router.get("/:id", prescriptionController.getPrescriptionById);
+        router.get("/:id", validatePrescriptionId, prescriptionController.getPrescriptionById);
 
-        router.post("/", prescriptionController.createPrescription);
+        router.post("/", validateCreatePrescription, prescriptionController.createPrescription);
 
         
         return router;
