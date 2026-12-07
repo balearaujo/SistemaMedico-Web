@@ -5,8 +5,8 @@ This repository contains the Web Systems Programming project for the fast and ef
 ## 1. Technologies Used
 - **Backend:** Node.js, Express, TypeScript (`tsx`)
 - **Database and ORM:** MySQL 8+ (`InnoDB`, `utf8mb4_unicode_ci`) and Sequelize
-- **Automated Testing:** `node:test` + `node:assert` (nativo de Node.js)
-* **Gestión de Configuración:** `dotenv` (variables de entorno) y Gitflow
+- **Automated Testing:** `node:test` + `node:assert` (native to de Node.js)
+* **Gestión de Configuración:** `dotenv` (enviroment viariables) y Gitflow
 
 
 ## 2. ARCHITECTURE DESIGN AND SEPARATION OF RESPONSIBILITIES
@@ -20,6 +20,7 @@ The project implements the **MVC (Model-View-Controller)** pattern, exposed thro
 
 ## 3. Project Folder Structure
 
+   ```text
    SistemaMedico-Web/
    ├── database/
    │   ├── schema.sql               # Relational schema (10 tables, FKs, UNIQUE constraints, indexes)
@@ -42,7 +43,7 @@ The project implements the **MVC (Model-View-Controller)** pattern, exposed thro
    ├── .gitignore                   # Excludes .env and node_modules
    ├── package.json
    └── README.md
-
+   ```
 
 ## 4. Database 
 
@@ -56,7 +57,7 @@ The physical schema (`database/schema.sql`) is normalized according to 3NF and c
 6. `medications`: Catalog with the constraint `UNIQUE (brand_name, presentation)` and the `is_controlled` flag (**HU-04 / HU-05**).
 7. `prescriptions`: Immutable prescriptions with `medical_snapshot` in `JSON` format and a self-referencing foreign key `id_origin_prescription` with `ON DELETE RESTRICT` to link controlled prescriptions to their master prescription (**HU-08 / RS-06**).
 8. `prescription_details`: Dosage, route of administration (`ENUM`), frequency, and duration for each medication (**HU-06**).
-9. `clinical_audit_logs`: Event traceability (`RECORD_CONSULTATION`, `PRESCRIPTION_ISSUE`, `PRESCRIPTION_REPRINT`, `DATA_EXPORT`).
+9. `clinical_audit_logs`: Event traceability (`CONSULTA_EXPEDIENTE`, `EMISION_RECETA`, `REIMPRESION_RECETA`, `EXPORTACION_DATOS`).
 
 ## 5. Installation and Execution
 
@@ -68,8 +69,8 @@ The physical schema (`database/schema.sql`) is normalized according to 3NF and c
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone <https://github.com/balearaujo/SistemaMedico-Web.git>
-   cd MedicalSystem-Web
+   git clone https://github.com/balearaujo/SistemaMedico-Web.git
+   cd SistemaMedico-Web
    npm install
    ```
 
@@ -108,7 +109,6 @@ The physical schema (`database/schema.sql`) is normalized according to 3NF and c
 | **Prescriptions** | `GET` | `/api/v1/prescriptions/patient/:patientId/last` | Pre-populates the latest diagnosis and medications for a subsequent patient, excluding previous vital signs (**HU-07**). |
 | **Prescriptions** | `GET` | `/api/v1/prescriptions/patient/:patientId/history` | Chronological history of a patient’s visits and prescriptions (**HU-10**). |
 | **Prescriptions** | `GET` | `/api/v1/prescriptions/:id` | Retrieve an immutable prescription with `medical_snapshot`; supports `?reprint=true` to track reprints (**HU-09 / HU-10 / RS-06**). |
-| **Physician** | `GET` / `PUT` | `/api/v1/doctors/:id` | Retrieve and update a physician’s profile and credentials without altering rec
 | **Doctor** | `GET` / `PUT` | `/api/v1/doctors/:id` | View and update a doctor's profile and credentials without altering previously issued prescriptions (**HU-01**). |
 | **Export** | `GET` | `/api/v1/doctors/export/patient/:patientId` | Retrieve clinical data (name, age, date of birth, and diagnosis) for Word/Excel with the `EXPORTACION_DATOS` record (**HU-11**). |
 
