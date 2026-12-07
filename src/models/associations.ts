@@ -4,7 +4,8 @@ import Consultation from "./consultation.models.ts";
 import Prescription from "./prescription.models.ts";
 import PrescriptionDetail from "./prescriptionDetail.models.ts";
 import Doctor from "./doctor.models.ts";
-import professional_title from "./professionalTittle.model.ts";
+import professional_title from "./professionalTitle.models.ts";
+
 let associationsInitialized = false;
 
 export function setupAssociations(): void{
@@ -12,7 +13,12 @@ export function setupAssociations(): void{
 
     Patient.hasMany(Consultation, {
         foreignKey: "id_patient",
-        as: "patient",
+        as: "consultations",
+    });
+
+    Consultation.belongsTo(Patient, { 
+        foreignKey: "id_patient", 
+        as: "patient" 
     });
 
     Consultation.hasMany(Prescription, {

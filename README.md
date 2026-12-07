@@ -27,3 +27,14 @@ This repository contains the Web Systems Programming project for the fast and ef
 | **SEC-03** | An attacker attempts to inject SQL code into the patient search function. | The system processes the text as a simple string thanks to prepared statements; no malicious code is executed. |
 | **SEC-04** | A user leaves their session open and inactive for an extended period. | The system automatically expires the session and prompts the user to log in again. |
 | **SEC-05** | An attempt is made to access the system via standard HTTP instead of HTTPS. | The system forces a redirect to HTTPS to protect data in transit. |
+
+## Technologies Used
+- **Backend:** Node.js, Express, TypeScript (`tsx`)
+- **Database and ORM:** MySQL 8+ (`InnoDB`, `utf8mb4_unicode_ci`) and Sequelize
+- **Automated Testing:** `node:test` + `node:assert`
+
+## Installation and Configuration
+
+1. **Clone the repository and install dependencies:**
+   ```bash
+   npm install
