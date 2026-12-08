@@ -19,8 +19,8 @@ TRUNCATE TABLE users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO users (id_user, username, password_hash, role, failed_attempts, locked_until) VALUES
-(1, 'dr.martinez', '$2b$10$X7vR8m9K2pL5nQ1wZ3yT6uO4eI9aS0dF2gH5jK8lZ1xC4vB7nM0qW', 'doctor', 0, NULL),
-(2, 'sec.laura', '$2b$10$X7vR8m9K2pL5nQ1wZ3yT6uO4eI9aS0dF2gH5jK8lZ1xC4vB7nM0qW', 'secretaria', 0, NULL);
+(1, 'dr.martinez', '$2b$10$z4m0vZ5ySCdF6lP1.LosoeF0aFvwtc6kSwpZlVPNscfp/2jaUo3Si', 'doctor', 0, NULL),
+(2, 'sec.laura', '$2b$10$z4m0vZ5ySCdF6lP1.LosoeF0aFvwtc6kSwpZlVPNscfp/2jaUo3Si', 'secretaria', 0, NULL);
 
 INSERT INTO doctors (id_doctor, id_user, full_name, address, office, office_phone, whatsapp, email) VALUES
 (1, 1, 'Dr. Alejandro Martínez Gómez', 'Av. Universidad 1001, Fracc. Bosques del Prado, Aguascalientes, Ags.', 'Torre Médica Consultorio 304', '4499123456', '4491987654', 'dr.martinez@clinicamedica.mx');

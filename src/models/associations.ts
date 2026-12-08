@@ -6,6 +6,7 @@ import PrescriptionDetail from "./prescriptionDetail.models.ts";
 import Doctor from "./doctor.models.ts";
 import professional_title from "./professionalTittle.model.ts";
 let associationsInitialized = false;
+import MedicalAppointment from "./medicalAppointment.models.ts";
 
 export function setupAssociations(): void{
     if (associationsInitialized) return;
@@ -65,5 +66,27 @@ export function setupAssociations(): void{
     as: "doctor",
     });
 
+    Patient.hasMany(MedicalAppointment, {
+    foreignKey: "id_patient",
+    as: "appointments",
+    });
+
+    MedicalAppointment.belongsTo(Patient, {
+    foreignKey: "id_patient",
+    as: "patient",
+    });
+
+    MedicalAppointment.hasOne(Consultation, {
+    foreignKey: "id_med_app",
+    as: "consultation",
+    });
+
+    Consultation.belongsTo(MedicalAppointment, {
+    foreignKey: "id_med_app",
+    as: "appointment",
+    });
+
     associationsInitialized = true;
+
+    
 }
