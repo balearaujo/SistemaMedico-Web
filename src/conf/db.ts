@@ -6,7 +6,7 @@ dotenv.config();
 const requiredEnvVars = ['DB_HOST', 'DB_USER', 'DB_NAME'];
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {
-    throw new Error('[Error RS-10]: Falta definir la variable de entorno ${envVar} en el archivo .env');
+    throw new Error(`[Error RS-10]: Falta definir la variable de entorno ${envVar} en el archivo .env`);
   }
 }
 

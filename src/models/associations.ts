@@ -4,21 +4,16 @@ import Consultation from "./consultation.models.ts";
 import Prescription from "./prescription.models.ts";
 import PrescriptionDetail from "./prescriptionDetail.models.ts";
 import Doctor from "./doctor.models.ts";
-import professional_title from "./professionalTitle.models.ts";
-
+import professional_title from "./professionalTittle.model.ts";
 let associationsInitialized = false;
+import MedicalAppointment from "./medicalAppointment.models.ts";
 
 export function setupAssociations(): void{
     if (associationsInitialized) return;
 
     Patient.hasMany(Consultation, {
         foreignKey: "id_patient",
-        as: "consultations",
-    });
-
-    Consultation.belongsTo(Patient, { 
-        foreignKey: "id_patient", 
-        as: "patient" 
+        as: "patient",
     });
 
     Consultation.hasMany(Prescription, {
@@ -71,5 +66,27 @@ export function setupAssociations(): void{
     as: "doctor",
     });
 
+    Patient.hasMany(MedicalAppointment, {
+    foreignKey: "id_patient",
+    as: "appointments",
+    });
+
+    MedicalAppointment.belongsTo(Patient, {
+    foreignKey: "id_patient",
+    as: "patient",
+    });
+
+    MedicalAppointment.hasOne(Consultation, {
+    foreignKey: "id_med_app",
+    as: "consultation",
+    });
+
+    Consultation.belongsTo(MedicalAppointment, {
+    foreignKey: "id_med_app",
+    as: "appointment",
+    });
+
     associationsInitialized = true;
+
+    
 }

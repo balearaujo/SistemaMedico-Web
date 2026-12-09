@@ -17,7 +17,6 @@ export interface ConsultationIstance extends Model {
     body_weight?: number | null;
     body_height?: number | null;
 }
-
 const Consultation = sequelize.define<ConsultationIstance>(
     "Consultation",
     {
@@ -73,5 +72,4 @@ const Consultation = sequelize.define<ConsultationIstance>(
         timestamps: false,
     }
 );
-
 export default Consultation;
