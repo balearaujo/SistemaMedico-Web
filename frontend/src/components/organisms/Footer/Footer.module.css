@@ -1,0 +1,82 @@
+.footer {
+  margin-top: var(--space-16);
+  background: var(--color-gray-900);
+  color: var(--color-gray-300);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: var(--space-10);
+  padding-block: var(--space-10);
+}
+
+.brandTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.brandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-600);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.brandText {
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+  max-width: 26rem;
+}
+
+.columnTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gray-500);
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.listLink:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legal {
+  display: flex;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-gray-800);
+  font-size: var(--text-xs);
+  color: var(--color-gray-500);
+}
+
+@media (max-width: 800px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

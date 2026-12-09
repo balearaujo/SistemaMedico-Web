@@ -22,7 +22,10 @@ export class PrescriptionController {
   public async getLastPrescriptionByPatient(req: Request, res: Response) {
     try {
       const patientId = Number(req.params.patientId);
-      
+      if (isNaN(patientId) || patientId <= 0) {
+        return res.status(400).json({ message: "Invalid patient ID" });
+      }
+
       const lastConsultation: any = await Consultation.findOne({
         where: { id_patient: patientId },
         attributes: ["id_consultation", "id_patient", "consultation_date", "diagnosis"],
@@ -116,6 +119,13 @@ export class PrescriptionController {
         medical_snapshot,
         items,
       } = req.body;
+
+      if (!id_patient || !diagnosis || !Array.isArray(items) || items.length === 0) {
+        await transaction.rollback();
+        return res.status(400).json({
+          message: "id_patient, diagnosis and at least one medication item are required",
+        });
+      }
 
       const doctor: any = await Doctor.findByPk(Number(id_doctor), {
         include: [{ model: professional_title, as: "titles" }],
@@ -304,7 +314,10 @@ export class PrescriptionController {
   public async getPatientPrescriptionHistory(req: Request, res: Response) {
     try {
       const patientId = Number(req.params.patientId);
-  
+      if (isNaN(patientId) || patientId <= 0) {
+        return res.status(400).json({ message: "Invalid patient ID" });
+      }
+
       const history = await Consultation.findAll({
         where: { id_patient: patientId },
         include: [
@@ -333,6 +346,9 @@ export class PrescriptionController {
   public async getPrescriptionById(req: Request, res: Response) {
     try {
       const prescriptionId = Number(req.params.id);
+      if (isNaN(prescriptionId) || prescriptionId <= 0) {
+        return res.status(400).json({ message: "Invalid prescription ID" });
+      }
 
       const prescription = await Prescription.findByPk(prescriptionId, {
         include: [
