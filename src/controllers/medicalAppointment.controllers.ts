@@ -43,7 +43,6 @@ export class MedicalAppointmentController {
   public async getTodayAgenda(req: Request, res: Response) {
     try {
       const today = new Date().toISOString().slice(0, 10);
-
       const appointments = await MedicalAppointment.findAll({
         where: { date_app: today },
         include: [
