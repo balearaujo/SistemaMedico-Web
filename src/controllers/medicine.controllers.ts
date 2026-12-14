@@ -46,9 +46,6 @@ export class MedicineController {
     public async createMedicine (req: Request, res: Response){
         try{
             const { brand_name, generic_name, presentation, is_controlled } = req.body;
-            if (!brand_name || !generic_name || !presentation){
-                return res.status(400).json({ message: "Brand name, generic name and presentation are required"});
-            }
 
             const existing = await Medicine.findOne({
                 where: { brand_name, presentation}

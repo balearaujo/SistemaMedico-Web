@@ -1,6 +1,9 @@
 import { Router } from "express";
 import { MedicineController } from "../controllers/medicine.controllers.ts";
-
+import {
+  validateCreateMedicine,
+  validateMedicineId,
+} from "../validators/medicine.validator.ts";
 const medicineController = new MedicineController();
 
 export class MedicineRoutes {
@@ -8,8 +11,8 @@ export class MedicineRoutes {
         const router = Router();
 
         router.get('/search', medicineController.searchMedicines);
-        router.get('/:id', medicineController.getMedicineById);
-        router.post('/', medicineController.createMedicine);
+        router.get('/:id', validateMedicineId, medicineController.getMedicineById);
+        router.post('/', validateCreateMedicine, medicineController.createMedicine);
 
         return router;
     }
