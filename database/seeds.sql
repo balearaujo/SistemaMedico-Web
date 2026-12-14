@@ -19,15 +19,15 @@ TRUNCATE TABLE users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO users (id_user, username, password_hash, role, failed_attempts, locked_until) VALUES
-(1, 'dr.martinez', '$2b$10$X7vR8m9K2pL5nQ1wZ3yT6uO4eI9aS0dF2gH5jK8lZ1xC4vB7nM0qW', 'doctor', 0, NULL),
-(2, 'sec.laura', '$2b$10$X7vR8m9K2pL5nQ1wZ3yT6uO4eI9aS0dF2gH5jK8lZ1xC4vB7nM0qW', 'secretaria', 0, NULL);
+(1, 'dr.davila', '$2b$10$z4m0vZ5ySCdF6lP1.LosoeF0aFvwtc6kSwpZlVPNscfp/2jaUo3Si', 'doctor', 0, NULL),
+(2, 'sec.laura', '$2b$10$z4m0vZ5ySCdF6lP1.LosoeF0aFvwtc6kSwpZlVPNscfp/2jaUo3Si', 'secretaria', 0, NULL);
 
 INSERT INTO doctors (id_doctor, id_user, full_name, address, office, office_phone, whatsapp, email) VALUES
-(1, 1, 'Dr. Alejandro Martínez Gómez', 'Av. Universidad 1001, Fracc. Bosques del Prado, Aguascalientes, Ags.', 'Torre Médica Consultorio 304', '4499123456', '4491987654', 'dr.martinez@clinicamedica.mx');
+(1, 1, 'Dr. Luis Roberto Davila Gutierrez', 'Av. Universidad 1001, Fracc. Bosques del Prado, Aguascalientes, Ags.', 'Torre Médica Consultorio 304', '4499123456', '4491987654', 'dr.martinez@clinicamedica.mx');
 
 INSERT INTO professional_titles (id_title, id_doctor, title, university, professional_license) VALUES
 (1, 1, 'Médico Cirujano', 'Universidad Autónoma de Aguascalientes (UAA)', '8451236'),
-(2, 1, 'Especialidad en Medicina Interna', 'Universidad Nacional Autónoma de México (UNAM)', '10948273');
+(2, 1, 'Maestría en Neurociencias', 'Universidad Oberta de Catalunya', '659155');
 
 INSERT INTO patients (id_patient, full_name, birthdate, contact) VALUES
 (1, 'Juan Pérez López', '1984-03-15', '4491112233'),       -- Paciente Subsecuente (ya tendrá 1 receta previa)
@@ -62,30 +62,30 @@ INSERT INTO prescriptions (id_prescription, id_consultation, id_origin_prescript
 (
     1, 1, NULL, DATE_SUB(NOW(), INTERVAL 14 DAY), FALSE,
     JSON_OBJECT(
-        'full_name', 'Dr. Alejandro Martínez Gómez',
+        'full_name', 'Dr. Luis Roberto Davila Gutierrez',
         'address', 'Av. Universidad 1001, Fracc. Bosques del Prado, Aguascalientes, Ags.',
         'office', 'Torre Médica Consultorio 304',
         'office_phone', '4499123456',
         'whatsapp', '4491987654',
-        'email', 'dr.martinez@clinicamedica.mx',
+        'email', 'luis.davila@hotmail.com',
         'titles', JSON_ARRAY(
             JSON_OBJECT('title', 'Médico Cirujano', 'university', 'UAA', 'license', '8451236'),
-            JSON_OBJECT('title', 'Especialidad en Medicina Interna', 'university', 'UNAM', 'license', '10948273')
+            JSON_OBJECT('title', 'Maestría en Neurociencias', 'university', 'UOC', 'license', '659155')
         )
     )
 ),
 (
     2, 1, 1, DATE_SUB(NOW(), INTERVAL 14 DAY), TRUE,
     JSON_OBJECT(
-        'full_name', 'Dr. Alejandro Martínez Gómez',
-        'address', 'Av. Universidad 1001, Fracc. Bosques del Prado, Aguascalientes, Ags.',
+        'full_name', 'Dr. Luis Roberto Davila Gutierrez',
+        'address', 'Arboledas 207 Fracc. Valle del Campestre, Aguascalientes, Ags.',
         'office', 'Torre Médica Consultorio 304',
         'office_phone', '4499123456',
         'whatsapp', '4491987654',
-        'email', 'dr.martinez@clinicamedica.mx',
+        'email', 'luis.davila@hotmail.com',
         'titles', JSON_ARRAY(
             JSON_OBJECT('title', 'Médico Cirujano', 'university', 'UAA', 'license', '8451236'),
-            JSON_OBJECT('title', 'Especialidad en Medicina Interna', 'university', 'UNAM', 'license', '10948273')
+            JSON_OBJECT('title', 'Maestría en Neurociencias', 'university', 'UOC', 'license', '659155')
         )
     )
 );

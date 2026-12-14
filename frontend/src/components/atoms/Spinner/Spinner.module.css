@@ -1,0 +1,36 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+}
+
+.circle {
+  display: inline-block;
+  width: var(--text-lg);
+  height: var(--text-lg);
+  border: 2.5px solid rgba(13, 148, 136, 0.25);
+  border-top-color: var(--color-primary-600);
+  border-radius: var(--radius-full);
+  animation: spinner-rotate 0.7s linear infinite;
+}
+
+.sm {
+  width: var(--text-sm);
+  height: var(--text-sm);
+}
+
+.md {
+  width: var(--text-lg);
+  height: var(--text-lg);
+}
+
+.lg {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-width: 3px;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

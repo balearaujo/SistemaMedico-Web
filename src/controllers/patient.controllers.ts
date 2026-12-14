@@ -9,6 +9,14 @@ export class PatientController{
         try{
             const{ full_name, birthdate, contact }= req.body;
 
+            if (!full_name || !birthdate || !contact){
+                return res.status(400).json({ message: "Full name, birthdate and contact are required"});
+            }
+
+            if(new Date(birthdate) > new Date()){
+                return res.status(400).json({ message: "Birthdate cannot be later than today"});
+            }
+
             const existingPatient = await Patient.findOne({
                 where: { full_name, birthdate }
             });

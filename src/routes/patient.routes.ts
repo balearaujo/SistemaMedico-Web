@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { PatientController } from "../controllers/patient.controllers.ts";
-import { validateCreatePatient } from "../validators/patient.validator.ts";
+
 const patientController = new PatientController();
 
 export class PatientRoutes {
@@ -8,7 +8,7 @@ export class PatientRoutes {
         const router =  Router();
 
         router.get('/search', patientController.searchPatients);
-        router.post('/', validateCreatePatient, patientController.createPatient);
+        router.post('/', patientController.createPatient);
 
         return router;
     }
